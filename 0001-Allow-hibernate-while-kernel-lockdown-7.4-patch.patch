@@ -1,0 +1,24 @@
+From 0610876677a8ccc3dfea7e0c764845b835678394 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jer=C3=B3nimo=20Borque?= <jeronimo@borque.com.ar>
+Date: Sat, 28 Nov 2026 21:17:07 -0300
+Subject: [PATCH] Allow hibernate while kernel lockdown (7.4 patch)
+
+---
+ kernel/power/hibernate.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
+index e365e440c..276020894 100644
+--- a/kernel/power/hibernate.c
++++ b/kernel/power/hibernate.c
+@@ -114,7 +114,6 @@ __weak bool arch_hibernation_available(void)
+ bool hibernation_available(void)
+ {
+ 	return nohibernate == 0 &&
+-		!security_locked_down(LOCKDOWN_HIBERNATION) &&
+ 		!secretmem_active() && !cxl_mem_active() &&
+ 		arch_hibernation_available();
+ }
+-- 
+2.56.1
+
